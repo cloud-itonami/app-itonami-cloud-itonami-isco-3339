@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3339
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.businessservicesagencyisco3339.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3339")
+  (:iri-base "https://itonami.cloud/ns/business-services-agency-isco-3339#")
+
+  (class :business-services-agency-isco-3339/AgencyPractice
+    (:extends [:kotoba/Resource])
+    (:implements [:business-services-agency-isco-3339/DomainGovernedArtifact])
+    (:primary-key :business-services-agency-isco-3339/entityId)
+    (:required [:business-services-agency-isco-3339/entityId :business-services-agency-isco-3339/practiceName :business-services-agency-isco-3339/iscoCode :business-services-agency-isco-3339/licenseType :business-services-agency-isco-3339/foundedAt :business-services-agency-isco-3339/isActive])
+    (:invariant "Every ActorProposal with riskLevel 'high' or 'safety-critical' must have requiresHumanSignoff=true on its governing GovernorPolicy before st")
+    (:meaning "Enforces that no :high or :safety-critical actor proposal executes without human sign-off."))
+
+  (class :business-services-agency-isco-3339/DocumentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:business-services-agency-isco-3339/DomainGovernedArtifact])
+    (:primary-key :business-services-agency-isco-3339/entityId)
+    (:required [:business-services-agency-isco-3339/entityId :business-services-agency-isco-3339/recordTitle :business-services-agency-isco-3339/scanStatus :business-services-agency-isco-3339/filedAt :business-services-agency-isco-3339/pageCount :business-services-agency-isco-3339/isSensitive])
+    (:invariant "A RobotTask may only be assigned to a DocumentRecord whose scanStatus is 'pending' or 'in-progress'; completed or failed records must not re")
+    (:meaning "Represents the document-handling robot that performs physical scanning and filing tasks."))
+
+  (class :business-services-agency-isco-3339/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:business-services-agency-isco-3339/DomainGovernedArtifact])
+    (:primary-key :business-services-agency-isco-3339/entityId)
+    (:required [:business-services-agency-isco-3339/entityId :business-services-agency-isco-3339/policyName :business-services-agency-isco-3339/riskLevel :business-services-agency-isco-3339/requiresHumanSignoff :business-services-agency-isco-3339/thresholdValue :business-services-agency-isco-3339/lastModifiedAt])
+    (:invariant "No existing TransactionLedger entry may be modified after recording; ledgerSequence values must be strictly monotonically increasing with no")
+    (:meaning "Ensures the TransactionLedger is append-only and tamper-evident for accountability."))
+
+  (class :business-services-agency-isco-3339/ActorProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:business-services-agency-isco-3339/DomainGovernedArtifact])
+    (:primary-key :business-services-agency-isco-3339/entityId)
+    (:required [:business-services-agency-isco-3339/entityId :business-services-agency-isco-3339/proposalType :business-services-agency-isco-3339/proposedAt :business-services-agency-isco-3339/status :business-services-agency-isco-3339/confidenceScore :business-services-agency-isco-3339/isEscalated])
+    (:invariant "All DocumentRecord, TransactionLedger, and RobotTask instances must be linked to exactly one AgencyPractice; cross-practice references are f")
+    (:meaning "Guarantees that the agency practice maintains its own transaction records independent of external SaaS."))
+
+  (class :business-services-agency-isco-3339/TransactionLedger
+    (:extends [:kotoba/Resource])
+    (:implements [:business-services-agency-isco-3339/DomainGovernedArtifact])
+    (:primary-key :business-services-agency-isco-3339/entityId)
+    (:required [:business-services-agency-isco-3339/entityId :business-services-agency-isco-3339/transactionType :business-services-agency-isco-3339/amount :business-services-agency-isco-3339/recordedAt :business-services-agency-isco-3339/isVerified :business-services-agency-isco-3339/ledgerSequence])
+    (:invariant "An ActorProposal with status 'pending' whose proposedAt is older than the configured expiry window must automatically transition to 'expired")
+    (:meaning "Manages the lifecycle of actor proposals that expire if not acted upon within a defined window."))
+
+  (class :business-services-agency-isco-3339/RobotTask
+    (:extends [:kotoba/Resource])
+    (:implements [:business-services-agency-isco-3339/DomainGovernedArtifact])
+    (:primary-key :business-services-agency-isco-3339/entityId)
+    (:required [:business-services-agency-isco-3339/entityId :business-services-agency-isco-3339/taskType :business-services-agency-isco-3339/assignedAt :business-services-agency-isco-3339/completedAt :business-services-agency-isco-3339/errorCount :business-services-agency-isco-3339/isAutonomous])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A discrete task assigned to the document-handling robot for physical domain work."))
+
+  (relation :business-services-agency-isco-3339/practiceHasDocumentRecords
+    (:from :business-services-agency-isco-3339/AgencyPractice)
+    (:to :business-services-agency-isco-3339/DocumentRecord)
+    (:foreign-key :business-services-agency-isco-3339/entityId))
+
+  (relation :business-services-agency-isco-3339/practiceHasGovernorPolicies
+    (:from :business-services-agency-isco-3339/AgencyPractice)
+    (:to :business-services-agency-isco-3339/GovernorPolicy)
+    (:foreign-key :business-services-agency-isco-3339/entityId))
+
+  (relation :business-services-agency-isco-3339/actorProposalGatedByPolicy
+    (:from :business-services-agency-isco-3339/ActorProposal)
+    (:to :business-services-agency-isco-3339/GovernorPolicy)
+    (:foreign-key :business-services-agency-isco-3339/entityId))
+
+  (relation :business-services-agency-isco-3339/documentRecordLedgerEntry
+    (:from :business-services-agency-isco-3339/DocumentRecord)
+    (:to :business-services-agency-isco-3339/TransactionLedger)
+    (:foreign-key :business-services-agency-isco-3339/entityId))
+
+  (relation :business-services-agency-isco-3339/robotTaskProcessesRecord
+    (:from :business-services-agency-isco-3339/RobotTask)
+    (:to :business-services-agency-isco-3339/DocumentRecord)
+    (:foreign-key :business-services-agency-isco-3339/entityId))
+
+  (action :business-services-agency-isco-3339/scan-document-record
+    (:target :business-services-agency-isco-3339/DocumentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a robot-driven scan of a document record, transitioning its scanStatus to in-progress."))
+
+  (action :business-services-agency-isco-3339/file-document-record
+    (:target :business-services-agency-isco-3339/DocumentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Files a completed document record into the agency archive, setting filedAt and marking scanStatus as completed."))
+
+  (action :business-services-agency-isco-3339/approve-actor-proposal
+    (:target :business-services-agency-isco-3339/ActorProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Human sign-off approving a pending actor proposal, transitioning its status to approved."))
+
+  (action :business-services-agency-isco-3339/record-ledger-transaction
+    (:target :business-services-agency-isco-3339/TransactionLedger)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new immutable entry to the transaction ledger with verified status."))
+
+  (action :business-services-agency-isco-3339/assign-robot-task
+    (:target :business-services-agency-isco-3339/RobotTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a new task to the document-handling robot and sets assignedAt timestamp."))
+
+)
