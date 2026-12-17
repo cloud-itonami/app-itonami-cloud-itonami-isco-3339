@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GovernorPolicy } from './GovernorPolicy.js';
+import type { Isco3339ConceptNode } from './Isco3339ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ActorProposal {
+export namespace Isco3339CrosswalkEdge {
   export type PropertyKeys =
-    | 'confidenceScore'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEscalated'
-    | 'proposalType'
-    | 'proposedAt'
-    | 'status'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingPolicies: GovernorPolicy.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3339ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,15 @@ export namespace ActorProposal {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace ActorProposal {
     /**
      *   property status: active
      *
-     *   display name: 'IsEscalated'
+     *   display name: 'MappingRelation'
      */
-    readonly isEscalated: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly proposalType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proposedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'TargetConceptCode'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace ActorProposal {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ActorProposal, ActorProposal.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3339CrosswalkEdge, Isco3339CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ActorProposal.Props = keyof ActorProposal.Props,
-  > = $Osdk.Instance<ActorProposal, OPTIONS, K>;
+    K extends keyof Isco3339CrosswalkEdge.Props = keyof Isco3339CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3339CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ActorProposal.Props = keyof ActorProposal.Props,
+    K extends keyof Isco3339CrosswalkEdge.Props = keyof Isco3339CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ActorProposal extends $ObjectTypeDefinition {
+export interface Isco3339CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ActorProposal';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3339CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ActorProposal.ObjectSet;
-    props: ActorProposal.Props;
-    linksType: ActorProposal.Links;
-    strictProps: ActorProposal.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ActorProposal';
-    description: 'An action proposed by the autonomous actor for governor review before execution.';
-    displayName: 'Actor Proposal';
+    objectSet: Isco3339CrosswalkEdge.ObjectSet;
+    props: Isco3339CrosswalkEdge.Props;
+    linksType: Isco3339CrosswalkEdge.Links;
+    strictProps: Isco3339CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3339CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3339 concepts to external registries.';
+    displayName: 'ISCO-3339 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,30 @@ export interface ActorProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingPolicies: $ObjectMetadata.Link<GovernorPolicy, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco3339ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,15 @@ export interface ActorProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface ActorProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEscalated'
+       *   display name: 'MappingRelation'
        */
-      isEscalated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalType'
+       *   display name: 'OntologyVerificationState'
        */
-      proposalType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      proposedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'TargetConceptCode'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface ActorProposal extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ActorProposal';
+    rid: 'ri.Isco3339CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ActorProposal = {
+export const Isco3339CrosswalkEdge = {
   type: 'object',
-  apiName: 'ActorProposal',
+  apiName: 'Isco3339CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ActorProposal',
+    rid: 'ri.Isco3339CrosswalkEdge',
   },
-} satisfies ActorProposal & { internalDoNotUseMetadata: { rid: string } } as ActorProposal;
+} satisfies Isco3339CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3339CrosswalkEdge;

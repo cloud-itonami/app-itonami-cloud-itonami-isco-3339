@@ -1,5 +1,3 @@
-export { approveActorProposal } from './actions/approveActorProposal.js';
-export { assignRobotTask } from './actions/assignRobotTask.js';
-export { fileDocumentRecord } from './actions/fileDocumentRecord.js';
-export { recordLedgerTransaction } from './actions/recordLedgerTransaction.js';
-export { scanDocumentRecord } from './actions/scanDocumentRecord.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
